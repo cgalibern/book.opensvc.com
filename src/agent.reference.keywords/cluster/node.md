@@ -20,6 +20,7 @@
 - dblog
 - dbopensvc
 - env
+- image_prefetch
 - load_pool_interval
 - loc_addr
 - loc_building
@@ -406,6 +407,30 @@ A code like PRD, DEV, etc... the agent can use to enforce data protection polici
 * A non-PRD node does not sync data to a PRD node
 
 
+## Keyword `image_prefetch`
+
+	required:    false
+	scopable:    false
+	group:       containers
+	since:       v3.0.0-rc73
+	default:     true
+	convert:     bool
+	rbac:        This driver group requires the root grant.
+
+**Description:**
+
+Pull the images of the `container.docker` and `container.podman` resources
+on this node while it does not run them, so a failover to it finds them in
+the store of the engine.
+
+This is the default of the resources of the node: the `image_prefetch`
+keyword of a resource overrides it. Set in the cluster configuration, it
+is the default of every node not setting its own.
+
+See the `image_prefetch` keyword of the container resources for what is
+pulled, and when.
+
+
 ## Keyword `load_pool_interval`
 
 	required:    false
@@ -426,7 +451,9 @@ A duration expression, like `5m`, defining how often the daemon loads the
 status of the pools of the node, their usage included, which it publishes to
 its peers and the api.
 
-A change of the node configuration loads them at once too.
+A change of the node configuration loads them at once too, as does a volume
+of the node seen provisioned, unprovisioned, deleted, or of another filesystem
+size: the room a volume frees is published without waiting for the interval.
 
 The minimum is `1s`: a lower value, `0` included, is refused.
 

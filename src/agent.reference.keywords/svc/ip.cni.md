@@ -244,10 +244,11 @@ unprovision it.
 
 **Description:**
 
-Add the value as a suffix to the DNS record name. The record created is thus formatted as:
+Appended as is to the hostname of the container pointed by `netns` to form the DNS record name of this address, in the cluster dns zone:
 
-* `<name>-<dns_name_suffix>.<app>.<managed zone>` in the collector managed zone
-* `<name>-<dns_name_suffix>.<namespace>.<kind>.<clustername>` in the cluster dns zone.
+* `<hostname><dns_name_suffix>.<name>.<namespace>.<kind>.<clustername>`
+
+Include the separator in the value, for example `-backend2`. Ignored if the container has no hostname.
 
 
 ## Keyword `encap`
@@ -1152,7 +1153,7 @@ Some tags can influence the driver behaviour:
 	required:    false
 	scopable:    false
 	group:       identity
-	rbac:        Requires the root grant, except for a cni address, for a netns address om draws from a cluster network, and for a host address om draws from a lan network, on the interface and with the netmask the network says.
+	rbac:        Requires the root grant, except for a cni address, for a netns address om draws from a cluster network, other than a layer 2 one, and for a host address om draws from a lan network, on the interface and with the netmask the network says.
 
 **Description:**
 

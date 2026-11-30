@@ -339,6 +339,9 @@ forced to `<n>` instead of the lowest free index.
 If the value is expressed as `<name>@<intf>`, a macvtap interface named
 `<name>` is created and attached to `<intf>`.
 
+When not set, it is the device of the network `network` names. On a
+l2_bridge network it is the bridge of the network, and no other is accepted.
+
 
 ## Keyword `disable`
 
@@ -384,10 +387,11 @@ unprovision it.
 
 **Description:**
 
-Add the value as a suffix to the DNS record name. The record created is thus formatted as:
+Appended as is to the hostname of the container pointed by `netns` to form the DNS record name of this address, in the cluster dns zone:
 
-* `<name>-<dns_name_suffix>.<app>.<managed zone>` in the collector managed zone
-* `<name>-<dns_name_suffix>.<namespace>.<kind>.<clustername>` in the cluster dns zone.
+* `<hostname><dns_name_suffix>.<name>.<namespace>.<kind>.<clustername>`
+
+Include the separator in the value, for example `-backend2`. Ignored if the container has no hostname.
 
 
 ## Keyword `encap`
@@ -453,6 +457,11 @@ the address of the bridge of a bridge or routed_bridge network, the gateway
 keyword of a lan network. With no gateway at all, the default route goes
 through the interface of the resource.
 
+A l2_bridge network knows no router: on such a network, the default route is
+set only through the gateway set here, and the namespace is given none
+through the interface. A resource with no `name` there holds no address, and
+its `gateway` is refused.
+
 Several ip resources may share a namespace, and a namespace has one default
 route. The resource setting it is the one whose gateway is set here, rather
 than taken from its network, rather than none; the lowest resource id among
@@ -468,6 +477,7 @@ resource of the container set, as an ip.cni one, is kept.
 	required:    false
 	scopable:    true
 	group:       interface
+	stop first:  a change is refused while the resource is up
 	rbac:        Requires the root grant.
 
 **Example:**
@@ -477,6 +487,14 @@ resource of the container set, as an ip.cni one, is kept.
 **Description:**
 
 The hardware address to set on the interface in the network namespace.
+
+When not set, the interface keeps the address the kernel gave it, a new one
+at each start, except on a l2_bridge network: the address is then derived
+from the id of the object and the id of the resource, locally administered,
+the same at every start and on every node the object runs on. A dhcp server
+of the segment can reserve an address for it, and the neighbors of a static
+address keep the entry they learned. Each instance of a flex object has its
+own, derived from the name of its node too.
 
 
 ## Keyword `mode`
@@ -579,6 +597,10 @@ A resource with `monitor=true` will trigger the `monitor_action`
 
 The DNS name or IP address of the ip resource.
 
+With no `name`, the address is drawn from the network `network` names. A
+l2_bridge network has none to draw: the interface is then left with no
+address, see `network`.
+
 Scoping
 -------
 
@@ -643,6 +665,9 @@ netmask of this existing ip.
 
 `netmask` is mandatory for interfaces dedicated to the object. Dummy interfaces
 are likely to be in this case.
+
+It is required with a `name` on a l2_bridge network, which has no netmask to
+give.
 
 The format is:
 
@@ -709,6 +734,27 @@ to an openvswitch bridge on the segment. The `ipvlan-l3` and `ipvlan-l3s`
 modes are refused, as the hosts of the segment would not reach the address,
 and the `dedicated` mode needs a `dev` of its own, not the interface of the
 node on the segment.
+
+On a l2_bridge network, a layer 2 segment om neither addresses nor routes,
+the namespace is plugged into the bridge of the network by a veth pair, in
+the `bridge` mode, the only one, and `dev` is that bridge:
+
+* With no `name`, the interface is up in the namespace with no address: the
+  container asks one of a dhcp server of the segment, or does what it wants of
+  the segment. om sets no route, announces nothing, and serves no DNS record
+  of the resource. The status is up when the interface is in the namespace and
+  its peer is a port of the bridge. `expose` and `gateway`, which need an
+  address, are refused.
+
+* With a `name` and a `netmask`, the interface holds that address. No route is
+  set but the default route through the `gateway` the configuration names: the
+  network knows no router. The start asks the segment for the address by arp,
+  and refuses one another host answers for, where the start on another
+  network pings it from the node, which has no address on this segment.
+
+`publish` is refused either way: the node, with no address on the segment,
+reaches none it could forward a port to. The interface is given a stable
+hardware address: see `macaddr`.
 
 This keyword used to hold the address of the network, in dotted notation, to
 set the destination of the route removed by `del_net_route`. That destination
@@ -1512,7 +1558,7 @@ Some tags can influence the driver behaviour:
 	required:    false
 	scopable:    false
 	group:       identity
-	rbac:        Requires the root grant, except for a cni address, for a netns address om draws from a cluster network, and for a host address om draws from a lan network, on the interface and with the netmask the network says.
+	rbac:        Requires the root grant, except for a cni address, for a netns address om draws from a cluster network, other than a layer 2 one, and for a host address om draws from a lan network, on the interface and with the netmask the network says.
 
 **Description:**
 
