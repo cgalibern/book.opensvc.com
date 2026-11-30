@@ -63,7 +63,8 @@ clusters:
   request for them before it reaches the daemon, which verifies it again.
 
 The catalogue is described in
-[om3-mcp configuration](https://github.com/opensvc/om3-mcp/blob/main/docs/configuration.md#cluster-catalogue-and-exchange-profiles).
+[om3-mcp configuration](https://github.com/opensvc/om3-mcp/blob/main/docs/configuration.md#cluster-catalogue-and-exchange-profiles),
+and its commented example is [clusters.yaml](https://github.com/opensvc/om3-mcp/blob/main/deploy/examples/clusters.yaml).
 
 The MCP reads the catalogue at start: after adding a cluster, restart it,
 `om system/svc/ai restart --rid container#om3mcp`. Until then, the agent
@@ -221,7 +222,9 @@ in its container environment:
 ### The exchange profiles: auth.yaml
 
 `auth.yaml` describes the exchange client the MCP authenticates as, never its
-secret, which stays in a file of its own:
+secret, which stays in a file of its own. The commented example of om3-mcp,
+[auth.yaml](https://github.com/opensvc/om3-mcp/blob/main/deploy/examples/auth.yaml), has one
+profile, for the daemons; the assistant adds one for the collector:
 
 ```yaml
 version: 1

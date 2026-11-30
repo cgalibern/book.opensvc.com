@@ -90,7 +90,10 @@ om system/sec/ai-tls certificate create
 om3-mcp reads its [cluster catalogue](configure.md#the-cluster-catalogue),
 `clusters.yaml`, and its [exchange profiles](configure.md#the-exchange-profiles-authyaml),
 `auth.yaml`, which the resources and the skills of the collector need, as do
-external MCP clients. The client secret of the exchange goes in a sec:
+external MCP clients. Both start from the commented examples of om3-mcp,
+[clusters.yaml](https://github.com/opensvc/om3-mcp/blob/main/deploy/examples/clusters.yaml) and
+[auth.yaml](https://github.com/opensvc/om3-mcp/blob/main/deploy/examples/auth.yaml). The client
+secret of the exchange goes in a sec:
 
 ```bash
 om system/cfg/om3-mcp create
