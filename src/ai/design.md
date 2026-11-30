@@ -41,10 +41,10 @@ Some tasks need a procedure, such as preparing a node for a maintenance:
 freeze, then shut down, then check. Such procedures are skills, which the
 model loads before acting. They are stored in the collector, not in the
 MCPs: a site publishes its own, its procedures and conventions, and restricts
-each to the groups it concerns, without a new release of the MCPs. The
-skills OpenSVC ships were added only where the model was measured failing
-without them on a lab, and measured succeeding with them; a site answers for
-those it writes. The model reads them as instructions, for every user they
+each to the groups it concerns, without a new release of the MCPs.
+OpenSVC ships none, and a site answers for those it writes: a skill earns
+its place where the model was measured failing without it on a lab, and
+succeeding with it. The model reads them as instructions, for every user they
 are published to: the right to publish them, `AIManager`, is granted as the
 `Manager` one is, not as an editorial role. The behaviour of the model is measured by scenarios
 replayed on a lab cluster, before and after each change of a prompt, a tool

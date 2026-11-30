@@ -35,9 +35,10 @@ cluster of the collector, and is made of three components:
 
 Both MCPs also serve the resources and the skills of the assistant: reference
 texts and procedures, such as the maintenance of a node, which the model
-reads when a question needs them. The MCPs embed none: the collector stores
-them, an `AIManager` of the collector publishes them, and each MCP reads
-them as the user ([Resources and skills](configure.md#resources-and-skills)).
+reads when a question needs them. The MCPs embed none, and the collector
+holds none once installed: a site writes its own, an `AIManager` of the
+collector publishes them, and each MCP reads them as the user
+([Resources and skills](configure.md#resources-and-skills)).
 
 The MCPs also serve [external MCP clients](#the-mcp-servers-alone) directly,
 without the agent.
