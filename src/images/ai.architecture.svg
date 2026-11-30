@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 730" width="940" height="730" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+  <title>The components of the AI assistant and how they connect</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-light" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#8b5cf6"/>
+    </marker>
+    <style>
+      .t { font-size: 17px; font-weight: 700; }
+      .s { font-size: 14px; }
+      .l { font-size: 13.5px; fill: #475569; paint-order: stroke; stroke: #f8fafc; stroke-width: 5px; stroke-linejoin: round; }
+      .lr { font-size: 13.5px; fill: #6d28d9; paint-order: stroke; stroke: #f8fafc; stroke-width: 5px; stroke-linejoin: round; }
+      .e { fill: none; stroke: #475569; stroke-width: 1.8; }
+      .sock { stroke-dasharray: 2 4; stroke-linecap: round; stroke-width: 2.2; }
+      .res { fill: none; stroke: #8b5cf6; stroke-width: 1.8; stroke-dasharray: 7 5; }
+      .cl { fill: #e8f1fb; stroke: #2f6fb5; }
+      .cl-t { fill: #1d3f66; }
+      .co { fill: #fdf3e1; stroke: #c98a1b; }
+      .co-t { fill: #6b4a0e; }
+      .ai { fill: #e3f4f1; stroke: #1f8a78; }
+      .ai-t { fill: #0f4c42; }
+      .ex { fill: #f1f3f5; stroke: #8a94a3; }
+      .ex-t { fill: #374151; }
+      .box { stroke-width: 1.6; }
+    </style>
+  </defs>
+
+  <!-- Card -->
+  <rect x="0" y="0" width="940" height="730" rx="14" fill="#f8fafc"/>
+
+  <!-- Who asks -->
+  <text x="40" y="34" class="s" fill="#64748b" font-weight="600" letter-spacing="0.06em">WHERE USERS ASK</text>
+  <rect x="50" y="48" width="260" height="66" rx="10" class="box cl"/>
+  <text x="180" y="76" class="t cl-t" text-anchor="middle">Webapp of a cluster</text>
+  <text x="180" y="98" class="s cl-t" text-anchor="middle">questions on that cluster</text>
+
+  <rect x="490" y="48" width="260" height="66" rx="10" class="box co"/>
+  <text x="620" y="76" class="t co-t" text-anchor="middle">Collector interface</text>
+  <text x="620" y="98" class="s co-t" text-anchor="middle">questions across the clusters</text>
+
+  <rect x="490" y="150" width="260" height="58" rx="10" class="box co"/>
+  <text x="620" y="175" class="t co-t" text-anchor="middle">Collector</text>
+  <text x="620" y="196" class="s co-t" text-anchor="middle">/api/assistant relays the chat</text>
+
+  <!-- The service of the assistant -->
+  <rect x="34" y="244" width="718" height="248" rx="14" fill="#f2faf8" stroke="#1f8a78" stroke-width="1.6" stroke-dasharray="8 6"/>
+  <text x="400" y="266" class="s ai-t" text-anchor="middle"><tspan font-weight="700">OpenSVC service system/svc/ai</tspan> · one per site</text>
+
+  <rect x="60" y="282" width="670" height="80" rx="10" class="box ai"/>
+  <text x="395" y="314" class="t ai-t" text-anchor="middle">agent</text>
+  <text x="395" y="338" class="s ai-t" text-anchor="middle">runs the conversation · asks to confirm destructive actions · stores the conversations</text>
+  <!-- Its two backends -->
+  <rect x="140" y="271" width="80" height="22" rx="11" fill="#ffffff" stroke="#1f8a78" stroke-width="1.4"/>
+  <text x="180" y="287" class="s ai-t" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="13">/v1/om3</text>
+  <rect x="580" y="271" width="80" height="22" rx="11" fill="#ffffff" stroke="#1f8a78" stroke-width="1.4"/>
+  <text x="620" y="287" class="s ai-t" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="13">/v1/oc3</text>
+
+  <rect x="70" y="408" width="220" height="64" rx="10" class="box ai"/>
+  <text x="180" y="435" class="t ai-t" text-anchor="middle">om3-mcp</text>
+  <text x="180" y="457" class="s ai-t" text-anchor="middle">tools of the cluster</text>
+
+  <rect x="510" y="408" width="220" height="64" rx="10" class="box ai"/>
+  <text x="620" y="435" class="t ai-t" text-anchor="middle">oc3-mcp</text>
+  <text x="620" y="457" class="s ai-t" text-anchor="middle">tools of the collector · optional</text>
+
+  <!-- The model -->
+  <rect x="810" y="290" width="116" height="64" rx="10" class="box ex"/>
+  <text x="868" y="318" class="t ex-t" text-anchor="middle">Language</text>
+  <text x="868" y="340" class="t ex-t" text-anchor="middle">model API</text>
+
+  <!-- What the MCPs call -->
+  <rect x="50" y="560" width="260" height="62" rx="10" class="box cl"/>
+  <text x="180" y="587" class="t cl-t" text-anchor="middle">Daemons of the clusters</text>
+  <text x="180" y="608" class="s cl-t" text-anchor="middle">daemon API</text>
+
+  <rect x="330" y="560" width="140" height="62" rx="10" class="box ex"/>
+  <text x="400" y="587" class="t ex-t" text-anchor="middle">SSO</text>
+  <text x="400" y="608" class="s ex-t" text-anchor="middle">token endpoint</text>
+
+  <rect x="490" y="560" width="260" height="62" rx="10" class="box co"/>
+  <text x="620" y="587" class="t co-t" text-anchor="middle">Collector API</text>
+  <text x="620" y="608" class="s co-t" text-anchor="middle">inventory, alerts, resources, skills</text>
+
+  <!-- Chat: interfaces to the agent -->
+  <path d="M180 114 V269" class="e" marker-end="url(#arrow)"/>
+  <text x="192" y="190" class="l">HTTPS</text>
+  <path d="M620 114 V148" class="e" marker-end="url(#arrow)"/>
+  <text x="632" y="136" class="l">HTTPS</text>
+  <path d="M620 208 V269" class="e" marker-end="url(#arrow)"/>
+  <text x="632" y="236" class="l">HTTPS</text>
+
+  <!-- Agent to the MCPs and the model -->
+  <path d="M180 362 V406" class="e sock" marker-end="url(#arrow)"/>
+  <text x="192" y="390" class="l">unix socket</text>
+  <path d="M620 362 V406" class="e sock" marker-end="url(#arrow)"/>
+  <text x="632" y="390" class="l">unix socket</text>
+  <path d="M730 322 H808" class="e" marker-end="url(#arrow)"/>
+  <text x="781" y="312" class="l" text-anchor="middle">HTTPS</text>
+
+  <!-- MCPs to what they read, as the user -->
+  <path d="M180 472 V558" class="e" marker-end="url(#arrow)"/>
+  <text x="192" y="528" class="l">HTTPS</text>
+  <path d="M620 472 V558" class="e" marker-end="url(#arrow)"/>
+  <text x="632" y="528" class="l">HTTPS</text>
+
+  <!-- om3-mcp: resources and skills, the token exchanged -->
+  <path d="M290 428 H400 V558" class="res" marker-end="url(#arrow-light)"/>
+  <path d="M290 456 H480 V591 H488" class="res" marker-end="url(#arrow-light)"/>
+  <text x="300" y="420" class="lr">exchange</text>
+  <text x="412" y="520" class="lr">resources,</text>
+  <text x="412" y="538" class="lr">skills</text>
+
+  <!-- Legend -->
+  <g transform="translate(50 656)">
+    <path d="M0 0 H34" class="e" marker-end="url(#arrow)"/>
+    <text x="44" y="5" class="s" fill="#475569">HTTPS</text>
+    <path d="M120 0 H154" class="e sock" marker-end="url(#arrow)"/>
+    <text x="164" y="5" class="s" fill="#475569">unix socket</text>
+    <path d="M280 0 H314" class="res" marker-end="url(#arrow-light)"/>
+    <text x="324" y="5" class="s" fill="#6d28d9">resources and skills, the token exchanged at the SSO</text>
+    <text x="0" y="36" class="s" fill="#334155"><tspan font-weight="700">Every call carries the token of the user:</tspan> the assistant has no rights of its own.</text>
+  </g>
+</svg>
