@@ -16,3 +16,6 @@ The chapter follows that order:
   from one path to an expression matching many.
 * [Action](apps.operate.action.md) — running the action, and what to do when it
   fails.
+* [Render Files from the Cluster](apps.operate.template.md) — keeping the
+  files of what runs beside the cluster, as a load balancer, up to date with
+  `ox template`.
