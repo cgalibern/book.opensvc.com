@@ -1,4 +1,4 @@
-<!-- llms: ox template, which renders files from the cluster data and the cfg and sec keys, keeps them up to date with --watch, and reloads what reads them: its functions, selectors, options, config file and grants. -->
+<!-- llms: ox template, which renders files from the cluster data and the cfg and sec keys, keeps them up to date with --watch, and reloads what reads them. -->
 # Render Files from the Cluster
 
 What runs beside the cluster often needs a file saying what the cluster looks
