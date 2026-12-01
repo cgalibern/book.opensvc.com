@@ -223,3 +223,4 @@ the [strongSwan Mesh](../howtos/strongswan.mesh.md) howto puts them together.
 > * [Namespaces](apps.design.namespaces.md) for the relative path notation.
 > * [Provisioning](apps.deploy.provisioning.md) for when `source` seeding runs.
 > * [Events](internals.daemon.events.md) for the `FileInstalled` event.
+> * [Render Files from the Cluster](apps.operate.template.md) for the files rendered outside a service, from the datastores and the cluster data, with `ox template`.

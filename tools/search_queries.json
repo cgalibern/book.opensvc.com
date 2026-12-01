@@ -20,5 +20,6 @@
   {"query": "upgrade the agent on debian nodes quickly", "doc": "agent/upgrade.html", "keywordsFirst": false},
   {"query": "how do I configure the heartbeat relay between two nodes", "doc": "agent/configure.relay.html", "keywordsFirst": false},
   {"query": "freeze node maintenance window", "keywordsFirst": false},
+  {"query": "ox template", "doc": "agent/apps.operate.template.html", "keywordsFirst": false},
   {"query": "install.", "doc": "agent/install.html", "keywordsFirst": false}
 ]
