@@ -63,7 +63,8 @@ clusters:
   request for them before it reaches the daemon, which verifies it again.
 
 The catalogue is described in
-[om3-mcp configuration](https://github.com/opensvc/om3-mcp/blob/main/docs/configuration.md#cluster-catalogue-and-exchange-profiles).
+[om3-mcp configuration](https://github.com/opensvc/om3-mcp/blob/main/docs/configuration.md#cluster-catalogue-and-exchange-profiles),
+and its commented example is [clusters.yaml](https://github.com/opensvc/om3-mcp/blob/main/deploy/examples/clusters.yaml).
 
 The MCP reads the catalogue at start: after adding a cluster, restart it,
 `om system/svc/ai restart --rid container#om3mcp`. Until then, the agent
@@ -123,8 +124,9 @@ them, to every user or to groups, through the collector API or the
 `update_` and `delete_` ones. These tools exist when oc3-mcp has
 `OPENSVC_MCP_ACTIONS` enabled, and are all destructive: the user confirms
 each write, a creation included.
-The MCPs embed none, and read them as the user at each request: a user sees
-those published to them.
+The MCPs embed none, and the collector holds none once installed: a site
+publishes its own. The MCPs read them as the user at each request: a user
+sees those published to them.
 
 What an `AIManager` publishes, the model reads as instructions for every
 user it is published to: granting `AIManager` amounts to letting someone
@@ -163,11 +165,7 @@ their publications: their own list is not that of the other users.
   example of `auth.yaml`. A token no rule of the collector allows is refused
   with 401. Without these variables, om3-mcp serves no resource and no skill.
 
-The objects OpenSVC ships, to [publish](install.md#publish-the-skills) at
-the installation, and how, are in the
-[om3-mcp content guide](https://github.com/opensvc/om3-mcp/blob/main/docs/content.md)
-and the [oc3-mcp forms guide](https://github.com/opensvc/oc3-mcp/blob/main/docs/tools/forms.md#the-reference-of-the-yaml);
-the collector routes in the
+The routes of the collector that store them are described in the
 [oc3-mcp collector API](https://github.com/opensvc/oc3-mcp/blob/main/docs/collector-ai-content.md).
 
 ## Documentation and code search
@@ -221,7 +219,9 @@ in its container environment:
 ### The exchange profiles: auth.yaml
 
 `auth.yaml` describes the exchange client the MCP authenticates as, never its
-secret, which stays in a file of its own:
+secret, which stays in a file of its own. The commented example of om3-mcp,
+[auth.yaml](https://github.com/opensvc/om3-mcp/blob/main/deploy/examples/auth.yaml), has one
+profile, for the daemons; the assistant adds one for the collector:
 
 ```yaml
 version: 1

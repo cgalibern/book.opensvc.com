@@ -35,37 +35,15 @@ cluster of the collector, and is made of three components:
 
 Both MCPs also serve the resources and the skills of the assistant: reference
 texts and procedures, such as the maintenance of a node, which the model
-reads when a question needs them. The MCPs embed none: the collector stores
-them, an `AIManager` of the collector publishes them, and each MCP reads
-them as the user ([Resources and skills](configure.md#resources-and-skills)).
+reads when a question needs them. The MCPs embed none, and the collector
+holds none once installed: a site writes its own, an `AIManager` of the
+collector publishes them, and each MCP reads them as the user
+([Resources and skills](configure.md#resources-and-skills)).
 
 The MCPs also serve [external MCP clients](#the-mcp-servers-alone) directly,
 without the agent.
 
-```text
-   webapps of the clusters        collector interface
-              │                            │
-              │                          HTTPS
-              │                            ▼
-              │                collector /api/assistant
-              │                            │
-            HTTPS                        HTTPS
-              ▼                            ▼
-   ┌──────────────────────────────────────────────────────────────────┐
-   │       /v1/om3        agent         /v1/oc3                       │
-   └──────────────────────────────────────────────────────────────────┘
-              │                            │                  │
-         unix socket                  unix socket           HTTPS
-              ▼                            ▼                  ▼
-           om3-mcp                      oc3-mcp      language model API
-              │                            │
-            HTTPS                        HTTPS
-              ▼                            ▼
-   daemons of the clusters;          collector API
-   for the resources and skills,
-   SSO token endpoint and
-   collector API
-```
+<img src="../images/ai.architecture.svg" alt="The webapp of a cluster calls the agent at /v1/om3, over HTTPS. The collector interface calls the collector, whose /api/assistant relays the chat to the agent at /v1/oc3, over HTTPS. The agent, om3-mcp and oc3-mcp run in one OpenSVC service, system/svc/ai. The agent calls om3-mcp and oc3-mcp over a unix socket, and the language model API over HTTPS. om3-mcp calls the daemons of the clusters, and, for the resources and the skills, the SSO token endpoint and the collector API. oc3-mcp calls the collector API. Every call carries the token of the user.">
 
 The agent serves two backends: `/v1/om3` for the webapps, the cluster of each
 request named by its `X-OpenSVC-Cluster-ID` header, and `/v1/oc3` for the
@@ -78,17 +56,7 @@ an agent of the customer's own, with the model of their choice. A site may
 deploy the MCPs without the agent and the webapp chat, its users reaching the
 clusters and the collector from the client they already use:
 
-```text
-   external MCP client (Claude Desktop, an IDE, an agent…)
-           │                              │
-   HTTPS, OAuth sign-in           HTTPS, OAuth sign-in
-           ▼                              ▼
-    om3-mcp :8443                  oc3-mcp :8444
-           │                              │
-   HTTPS, token exchanged         HTTPS, token exchanged
-           ▼                              ▼
- daemons of the clusters            collector API
-```
+<img src="../images/ai.mcp-external.svg" alt="An external MCP client, such as Claude Desktop, an IDE or an agent, signs the user in with OAuth at the SSO, then calls om3-mcp on port 8443 and oc3-mcp on port 8444 over HTTPS with the token of the user. For each call, the MCP exchanges that token at the SSO for a token of the daemon, or of the collector, and calls the daemons of the clusters, or the collector API, with it: the grants of the same user apply, and the client confirms the actions.">
 
 The client signs the user in with OAuth, and calls the tools of the MCP with
 its token. For each call, the MCP exchanges that token for one of the daemon,

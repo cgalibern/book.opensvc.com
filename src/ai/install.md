@@ -90,7 +90,10 @@ om system/sec/ai-tls certificate create
 om3-mcp reads its [cluster catalogue](configure.md#the-cluster-catalogue),
 `clusters.yaml`, and its [exchange profiles](configure.md#the-exchange-profiles-authyaml),
 `auth.yaml`, which the resources and the skills of the collector need, as do
-external MCP clients. The client secret of the exchange goes in a sec:
+external MCP clients. Both start from the commented examples of om3-mcp,
+[clusters.yaml](https://github.com/opensvc/om3-mcp/blob/main/deploy/examples/clusters.yaml) and
+[auth.yaml](https://github.com/opensvc/om3-mcp/blob/main/deploy/examples/auth.yaml). The client
+secret of the exchange goes in a sec:
 
 ```bash
 om system/cfg/om3-mcp create
@@ -272,19 +275,11 @@ om system/svc/ai provision --wait
 
 ## Publish the skills
 
-The MCPs embed no resource and no skill: the assistant has none until they
-are published in the collector. A user with the `AIManager` privilege
-publishes those OpenSVC ships, and the site its own
-([Resources and skills](configure.md#resources-and-skills)):
-
-* for the `om3` backend, the maintenance of a node, `node-maintenance`, and
-  the reference of the configuration of an object, `object-config`, as the
-  [om3-mcp content guide](https://github.com/opensvc/om3-mcp/blob/main/docs/content.md#the-objects-opensvc-ships)
-  shows;
-* for the `oc3` backend, the reference of the YAML of a form,
-  `form-definition`, as the
-  [oc3-mcp forms guide](https://github.com/opensvc/oc3-mcp/blob/main/docs/tools/forms.md#the-reference-of-the-yaml)
-  shows.
+The assistant has no resource and no skill once installed: the MCPs embed
+none, and the collector holds none until they are published in it. A site
+writes its own, and a user with the `AIManager` privilege publishes them
+([Resources and skills](configure.md#resources-and-skills)). Until then, the
+model answers from the tools alone.
 
 ## Check
 

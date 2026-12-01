@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 610" width="940" height="610" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+  <title>An external MCP client reaching the clusters and the collector through the MCPs</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-light" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#8b5cf6"/>
+    </marker>
+    <style>
+      .t { font-size: 17px; font-weight: 700; }
+      .s { font-size: 14px; }
+      .l { font-size: 13.5px; fill: #475569; paint-order: stroke; stroke: #f8fafc; stroke-width: 5px; stroke-linejoin: round; }
+      .lr { font-size: 13.5px; fill: #6d28d9; paint-order: stroke; stroke: #f8fafc; stroke-width: 5px; stroke-linejoin: round; }
+      .e { fill: none; stroke: #475569; stroke-width: 1.8; }
+      .res { fill: none; stroke: #8b5cf6; stroke-width: 1.8; stroke-dasharray: 7 5; }
+      .n { font-size: 12.5px; font-weight: 700; fill: #ffffff; }
+      .cl { fill: #e8f1fb; stroke: #2f6fb5; }
+      .cl-t { fill: #1d3f66; }
+      .co { fill: #fdf3e1; stroke: #c98a1b; }
+      .co-t { fill: #6b4a0e; }
+      .ai { fill: #e3f4f1; stroke: #1f8a78; }
+      .ai-t { fill: #0f4c42; }
+      .ex { fill: #f1f3f5; stroke: #8a94a3; }
+      .ex-t { fill: #374151; }
+      .box { stroke-width: 1.6; }
+      .mono { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 13px; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="940" height="610" rx="14" fill="#f8fafc"/>
+
+  <!-- The client -->
+  <rect x="40" y="40" width="190" height="400" rx="10" class="box ex"/>
+  <text x="135" y="205" class="t ex-t" text-anchor="middle">External</text>
+  <text x="135" y="227" class="t ex-t" text-anchor="middle">MCP client</text>
+  <text x="135" y="256" class="s ex-t" text-anchor="middle">Claude Desktop,</text>
+  <text x="135" y="276" class="s ex-t" text-anchor="middle">an IDE, an agent…</text>
+  <text x="135" y="296" class="s ex-t" text-anchor="middle">with the model</text>
+  <text x="135" y="316" class="s ex-t" text-anchor="middle">of its choice</text>
+
+  <!-- The MCPs and the provider -->
+  <rect x="360" y="50" width="210" height="70" rx="10" class="box ai"/>
+  <text x="465" y="80" class="t ai-t" text-anchor="middle">om3-mcp</text>
+  <text x="465" y="104" class="mono ai-t" text-anchor="middle">:8443/mcp</text>
+
+  <rect x="360" y="205" width="210" height="70" rx="10" class="box ex"/>
+  <text x="465" y="235" class="t ex-t" text-anchor="middle">SSO</text>
+  <text x="465" y="258" class="s ex-t" text-anchor="middle">identity provider</text>
+
+  <rect x="360" y="360" width="210" height="70" rx="10" class="box ai"/>
+  <text x="465" y="390" class="t ai-t" text-anchor="middle">oc3-mcp</text>
+  <text x="465" y="414" class="mono ai-t" text-anchor="middle">:8444/mcp</text>
+
+  <!-- What they reach -->
+  <rect x="700" y="50" width="200" height="70" rx="10" class="box cl"/>
+  <text x="800" y="80" class="t cl-t" text-anchor="middle">Daemons</text>
+  <text x="800" y="102" class="s cl-t" text-anchor="middle">of the clusters</text>
+
+  <rect x="700" y="360" width="200" height="70" rx="10" class="box co"/>
+  <text x="800" y="390" class="t co-t" text-anchor="middle">Collector API</text>
+  <text x="800" y="412" class="s co-t" text-anchor="middle">of the site</text>
+
+  <!-- What the text says of the rights and the actions -->
+  <rect x="700" y="160" width="200" height="160" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="716" y="186" class="s" fill="#334155" font-weight="700">Rights: the user's</text>
+  <text x="716" y="206" class="s" fill="#475569">the daemon and the</text>
+  <text x="716" y="224" class="s" fill="#475569">collector apply the</text>
+  <text x="716" y="242" class="s" fill="#475569">grants of the user.</text>
+  <text x="716" y="270" class="s" fill="#334155" font-weight="700">Actions: the client's</text>
+  <text x="716" y="290" class="s" fill="#475569">it confirms the tools</text>
+  <text x="716" y="308" class="s" fill="#475569">the MCP marks.</text>
+
+  <!-- 1. sign-in -->
+  <path d="M230 240 H358" class="res" marker-end="url(#arrow-light)"/>
+  <circle cx="252" cy="240" r="11" fill="#8b5cf6"/>
+  <text x="252" y="244.5" class="n" text-anchor="middle">1</text>
+  <text x="270" y="230" class="lr">sign-in</text>
+
+  <!-- 2. calls with the token of the user -->
+  <path d="M230 85 H358" class="e" marker-end="url(#arrow)"/>
+  <circle cx="252" cy="85" r="11" fill="#475569"/>
+  <text x="252" y="89.5" class="n" text-anchor="middle">2</text>
+  <text x="270" y="75" class="l">call</text>
+  <path d="M230 395 H358" class="e" marker-end="url(#arrow)"/>
+  <circle cx="252" cy="395" r="11" fill="#475569"/>
+  <text x="252" y="399.5" class="n" text-anchor="middle">2</text>
+  <text x="270" y="385" class="l">call</text>
+
+  <!-- 3. exchange -->
+  <path d="M465 120 V203" class="res" marker-end="url(#arrow-light)"/>
+  <circle cx="465" cy="152" r="11" fill="#8b5cf6"/>
+  <text x="465" y="156.5" class="n" text-anchor="middle">3</text>
+  <text x="484" y="157" class="lr">exchange</text>
+  <path d="M465 360 V277" class="res" marker-end="url(#arrow-light)"/>
+  <circle cx="465" cy="328" r="11" fill="#8b5cf6"/>
+  <text x="465" y="332.5" class="n" text-anchor="middle">3</text>
+  <text x="484" y="333" class="lr">exchange</text>
+
+  <!-- 4. as the user -->
+  <path d="M570 85 H698" class="e" marker-end="url(#arrow)"/>
+  <circle cx="592" cy="85" r="11" fill="#475569"/>
+  <text x="592" y="89.5" class="n" text-anchor="middle">4</text>
+  <text x="610" y="75" class="l">as the user</text>
+  <path d="M570 395 H698" class="e" marker-end="url(#arrow)"/>
+  <circle cx="592" cy="395" r="11" fill="#475569"/>
+  <text x="592" y="399.5" class="n" text-anchor="middle">4</text>
+  <text x="610" y="385" class="l">as the user</text>
+
+  <!-- The steps -->
+  <g transform="translate(40 482)" class="s">
+    <circle cx="10" cy="-5" r="10" fill="#8b5cf6"/><text x="10" y="-0.5" class="n" text-anchor="middle">1</text>
+    <text x="30" y="0" fill="#334155"><tspan font-weight="700">sign-in:</tspan> the client signs the user in with OAuth, at a public client of the provider.</text>
+    <circle cx="10" cy="23" r="10" fill="#475569"/><text x="10" y="27.5" class="n" text-anchor="middle">2</text>
+    <text x="30" y="28" fill="#334155"><tspan font-weight="700">call:</tspan> it calls the tools of the MCP over HTTPS, with the token of the user.</text>
+    <circle cx="10" cy="51" r="10" fill="#8b5cf6"/><text x="10" y="55.5" class="n" text-anchor="middle">3</text>
+    <text x="30" y="56" fill="#334155"><tspan font-weight="700">exchange:</tspan> for each call, the MCP exchanges it for a token of the daemon, or of the collector.</text>
+    <circle cx="10" cy="79" r="10" fill="#475569"/><text x="10" y="83.5" class="n" text-anchor="middle">4</text>
+    <text x="30" y="84" fill="#334155"><tspan font-weight="700">as the user:</tspan> the MCP calls them with that token, which carries the grants of the same user.</text>
+  </g>
+</svg>

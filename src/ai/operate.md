@@ -14,18 +14,14 @@ om system/svc/ai restart --rid container#agent
 ```
 
 The MCPs serve no embedded resource or skill from om3-mcp 0.3.0 and
-oc3-mcp 0.2.0. For an upgrade from an earlier version:
+oc3-mcp 0.2.0: those an earlier version embedded leave with the upgrade,
+and the assistant serves only those the site published in the collector.
 
-1. [Publish](install.md#publish-the-skills) in the collector, 0.3.19 or
-   later, the objects they served: `node-maintenance` and `object-config`
-   for `om3`, `form-definition` for `oc3`.
-2. Change the image of om3-mcp and set its
-   [collector settings](configure.md#resources-and-skills) in one update of
-   the configuration, then restart it once. Do not set them before: an
-   om3-mcp older than 0.3.0 refuses `OPENSVC_MCP_AUTH_CONFIG_FILE` without
-   its HTTPS listener, and does not start.
-
-Otherwise the assistant loses these objects.
+For an upgrade of om3-mcp from an earlier version, change its image and set
+its [collector settings](configure.md#resources-and-skills) in one update of
+the configuration, then restart it once. Do not set them before: an om3-mcp
+older than 0.3.0 refuses `OPENSVC_MCP_AUTH_CONFIG_FILE` without its HTTPS
+listener, and does not start.
 
 The agent converts its database to its schema at start, in one transaction,
 when it knows the conversion, and refuses to start on a version it does not:
