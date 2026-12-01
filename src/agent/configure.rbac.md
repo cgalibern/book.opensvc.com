@@ -1,4 +1,4 @@
-<!-- llms: The roles of the users of the cluster API, per namespace, guest, operator and admin, and cluster-wide, such as root, and what each allows. -->
+<!-- llms: The roles of the users of the cluster API, per namespace, guest, operator, admin and secreader, and cluster-wide, such as root, and what each allows. -->
 # Role-Based Access Control
 
 A cluster reached over its API requires authentication, and every request is
@@ -25,7 +25,8 @@ grant = operator
 
 ## Namespace roles
 
-These roles are the ones you scope to namespaces. Each inherits the previous.
+These roles are the ones you scope to namespaces. `guest`, `operator` and
+`admin` each inherit the previous; `secreader` stands apart.
 
 ### guest
 
@@ -46,6 +47,25 @@ them.
 Inherits `operator`, and may change what exists: create and delete objects,
 edit their configuration, provision and unprovision their resources, purge
 them, and manage the keys of `cfg` and `sec` objects.
+
+### secreader
+
+Reads the key values of the `sec` objects of the namespace, and nothing else
+of the api. It adds to the other roles rather than inheriting one: a reader
+of secrets holds it with `guest`, which reads the rest.
+
+```ini
+[DEFAULT]
+grant = guest:prod secreader:prod
+```
+
+This is the role of what renders files from secrets, as
+[`ox template`](apps.operate.template.md) on a load balancer, instead of
+`admin`, which reads the `sec` keys too, and writes every object of the
+namespace. Writing a `sec` key still takes `admin`.
+
+The daemon logs each read of `sec` key values at the debug level, with the
+user and the names of the keys, never the values.
 
 ## Cluster roles
 
