@@ -103,3 +103,7 @@ A configuration still naming one of these is reported by `om <path> config valid
 | `node/pool.dorado.diskgroup` | v3.0.0-rc62 |
 | `node/pool.dorado.fs_type` | v3.0.0-rc62 |
 | `node/pool.dorado.hypermetrodomain` | v3.0.0-rc62 |
+| `cluster/node.allowed_cidrs` | v3.0.0-rc73 |
+| `cluster/node.allowed_urls` | v3.0.0-rc73 |
+| `node/node.allowed_cidrs` | v3.0.0-rc73 |
+| `node/node.allowed_urls` | v3.0.0-rc73 |

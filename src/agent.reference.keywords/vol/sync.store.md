@@ -889,7 +889,7 @@ a monitor action (reboot or crash the node) if the resource is monitored.
 	required:    true
 	scopable:    false
 	group:       endpoints
-	rbac:        A store of the cluster configuration, named bare, requires the root grant: name a store of a sec, from <sec> store#<name>.
+	rbac:        A store of the cluster configuration, named bare, requires the root grant: name a store object by its path, ./store/<name> or system/store/<name>, or a store of a sec, from <sec> store#<name>.
 
 **Example:**
 
@@ -897,10 +897,19 @@ a monitor action (reboot or crash the node) if the resource is monitored.
 
 **Description:**
 
-The store the runs of the object are written into, by the name of its
-`store#<name>` section in the cluster configuration.
+The store the runs of the object are written into:
 
-The section's `type` picks the tool keeping the backups. Every node the
+* a store object, by its path: `./store/<name>` for one of the namespace of
+  the object, `<namespace>/store/<name>` for one of another namespace whose
+  `share` names the namespace of the object, or `*`, as the ones the cluster
+  administrator offers from the system namespace, `system/store/main`;
+* a store of a sec, `from <sec> store#<name>`, which `om cluster config
+  migrate` makes the `<namespace>/store/<name>` object of;
+* a store of the cluster configuration, by the name of its `store#<name>`
+  section, which `om cluster config migrate` makes the `system/store/<name>`
+  object of, rewriting the references to it.
+
+The `type` of the store picks the tool keeping the backups. Every node the
 object runs on reaches the store, so a run written on one node is
 restored on another.
 

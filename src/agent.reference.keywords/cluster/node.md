@@ -3,9 +3,7 @@
 **Supported keywords:**
 
 - allow_envs
-- allowed_cidrs
 - allowed_networks
-- allowed_urls
 - asset_env
 - branch
 - collector
@@ -19,6 +17,7 @@
 - dbinsecure
 - dblog
 - dbopensvc
+- endpoint_rules
 - env
 - image_prefetch
 - load_pool_interval
@@ -44,6 +43,7 @@
 - ruser
 - sec_zone
 - secure_fetch
+- source_rules
 - split_action
 - sshkey
 - team_integ
@@ -73,27 +73,6 @@ When set, the node runs the objects of these envs only, whatever its own env.
 For example, on a PRD cluster, `PRD PPRD` also allows the PPRD objects to run.
 
 
-## Keyword `allowed_cidrs`
-
-	required:    false
-	scopable:    false
-	group:       fetch
-	convert:     list
-	rbac:        This driver group requires the root grant.
-
-**Example:**
-
-	allowed_cidrs=10.0.5.0/24
-
-**Description:**
-
-The address ranges the `allowed_urls` may resolve in, out of the private ranges the
-node policy on urls refuses, as `10.0.5.0/24`: the network of a mirror of the site.
-
-A url is fetched as root from the node, with what the node may reach: an address
-range opened here is opened to all the users allowed a url of it.
-
-
 ## Keyword `allowed_networks`
 
 	required:    false
@@ -108,35 +87,6 @@ range opened here is opened to all the users allowed a url of it.
 The list of cidr blocks the agents allows creation of backend network into.
 
 Should be restricted to match your site constraints.
-
-
-## Keyword `allowed_urls`
-
-	required:    false
-	scopable:    false
-	group:       fetch
-	convert:     list
-	rbac:        This driver group requires the root grant.
-
-**Example:**
-
-	allowed_urls=https://cloud-images.ubuntu.com/* https://images.example.com/*
-
-**Description:**
-
-The urls the cluster trusts to fetch from, on top of what the node policy on urls
-allows, as patterns: `https://cloud-images.ubuntu.com/*`.
-
-They are for all that fetches a url on a node: the image of a virtual machine, the
-source of a key. What is fetched ends up where the users of the cluster can read
-it, the ones with no root grant included, so these are to be sources root trusts.
-
-A url allowed is trusted wherever it redirects to, the address of each
-redirect target held to the address ranges all the same: a release download,
-`https://github.com/<owner>/<repo>/releases/*`, needs no pattern for the
-storage it redirects to. What the opensvc organization publishes,
-`https://raw.githubusercontent.com/opensvc/*` and
-`https://github.com/opensvc/*/releases/*`, is allowed with no pattern.
 
 
 ## Keyword `asset_env`
@@ -387,6 +337,83 @@ Ignored: the uri of the former collector, which om no longer feeds.
 
 om feeds an oc3 collector, set by `collector.url`, or `collector.feeder` and
 `collector.server`. `om node config migrate` drops this keyword.
+
+
+## Keyword `endpoint_rules`
+
+	required:    false
+	scopable:    false
+	group:       fetch
+	rbac:        This driver group requires the root grant.
+
+**Example:**
+
+	endpoint_rules=deny address 10.0.5.10 allow address 10.0.5.0/24 for fetch
+
+**Description:**
+
+The rules judging the addresses the node connects to for a configuration:
+the host of a url it fetches, and of each redirect it follows. A node
+reaches hosts the users of the cluster can not, its storage and management
+networks, the metadata service of a cloud, the other nodes: these rules say
+which ones a configuration can have it connect to.
+
+One rule per line, `allow` or `deny`, followed by `address <address or
+range>`, `cluster`, `namespace <namespace>|.`, `share`, `objects` or `any`,
+and optionally `for <use>...`, the uses the rule is for, all of them when it
+names none. The live nouns name the addresses the daemon knows at each
+check: the nodes, the objects of a namespace, of the namespaces the share of
+the store or registry checked names, and of every namespace. The uses are `fetch`, a download of a url,
+and `sftp`, `s3`, `iscsi`, `nvmet`, `ceph` and `registry`, which the
+endpoints of the stores, arrays and registries a namespace administrator
+declares are to be held to, `registry` also the registries the images of the
+containers and tasks of a namespace name.
+
+The first rule matching the address, among the ones for the use of the
+connection, decides it. Every address a host resolves to has to be allowed.
+The rules are read before the ones ending every list, which refuse the
+loopback, private, link-local, shared and documentation ranges, and allow
+any other address:
+
+    deny address 127.0.0.0/8
+    deny address 10.0.0.0/8
+    deny address 172.16.0.0/12
+    deny address 192.168.0.0/16
+    deny address 169.254.0.0/16
+    deny address 100.64.0.0/10
+    deny address 192.0.2.0/24
+    deny address 198.51.100.0/24
+    deny address 203.0.113.0/24
+    deny address ::1/128
+    deny address fe80::/10
+    deny address fc00::/7
+    deny address ff00::/8
+    allow any
+
+The endpoints a namespace chooses, the servers of its registries and the
+urls of its stores, are read with the `endpoint_rules` of its namespace
+configuration first, and end with other rules, which refuse the nodes and
+the objects of the other namespaces, and allow what the cluster does not
+know of, private ranges included:
+
+    deny cluster
+    allow namespace .
+    allow share
+    deny objects
+    allow any
+
+A range opened can be given a hole, the rule refusing it written first:
+
+    deny address 10.0.5.10
+    allow address 10.0.5.0/24 for fetch
+
+opens the network of a mirror of the site to downloads, except the address of
+the api of the cluster in it. A node of the cluster on a public or a global
+ipv6 address is refused with a rule of its own.
+
+The value of the node configuration replaces the one of the cluster
+configuration. In the one-line form, as `om config set` writes it, a verb
+starts a rule.
 
 
 ## Keyword `env`
@@ -948,6 +975,54 @@ An asset information to push to the collector on `om node push asset`, overridin
 **Description:**
 
 If set to false, disable ssl authentication checks on all uri fetches.
+
+
+## Keyword `source_rules`
+
+	required:    false
+	scopable:    false
+	group:       fetch
+	rbac:        This driver group requires the root grant.
+
+**Example:**
+
+	source_rules=allow url https://cloud-images.ubuntu.com/* allow url https://images.example.com/*
+
+**Description:**
+
+The rules judging the url a configuration has the node fetch, as the source
+of a key or the image of a virtual machine: which content the node trusts.
+What is fetched ends up where the users of the cluster can read it, the ones
+with no root grant included, so the urls allowed are to be sources root
+trusts.
+
+One rule per line, `allow` or `deny`, followed by `url <pattern>` or `any`.
+The first rule matching the url decides it. The rules are read before the
+ones ending every list:
+
+    allow url https://raw.githubusercontent.com/opensvc/*
+    allow url https://github.com/opensvc/*/releases/*
+    deny any
+
+so what the opensvc organization publishes is allowed with no rule, and a
+rule written here can refuse it: `deny url https://github.com/*`.
+
+A pattern matches the url with its port and its path normalized, `*`
+matching any text, `/` included: `https://cloud-images.ubuntu.com/*`.
+
+The url is judged once, as the configuration names it. A redirect is
+followed to wherever the source sends it, its address held to the
+node.endpoint_rules: a release download,
+`https://github.com/<owner>/<repo>/releases/*`, needs no rule for the
+storage it redirects to. A source redirecting anywhere passes its trust on:
+write narrow patterns, or qualify the rule `noredirect`, for the url to be
+fetched and no redirect it answers with followed:
+
+    allow url https://mirror.example.com/* noredirect
+
+The value of the node configuration replaces the one of the cluster
+configuration. In the one-line form, as `om config set` writes it, a verb
+starts a rule: `allow url https://a.example/* deny any` is two rules.
 
 
 ## Keyword `split_action`

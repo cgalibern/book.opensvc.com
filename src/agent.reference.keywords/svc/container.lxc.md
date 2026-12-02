@@ -245,7 +245,7 @@ The agent does not interpret the value.
 	deprecated:  since v3.0.0-rc57, replaced by create_environment
 	provision:   used only by the provision of the resource
 	convert:     shlex
-	rbac:        A keyword of the lxc driver, which needs the root grant to choose.
+	rbac:        Requires the root grant.
 
 **Example:**
 
@@ -268,7 +268,7 @@ A shell expression splitter is applied, so double quotes can be around
 	group:       creation
 	provision:   used only by the provision of the resource
 	convert:     shlex
-	rbac:        A keyword of the lxc driver, which needs the root grant to choose.
+	rbac:        Requires the root grant.
 
 **Example:**
 
@@ -318,7 +318,7 @@ key generated, `source random`, which is an error.
 	deprecated:  since v3.0.0-rc57, replaced by create_environment
 	provision:   used only by the provision of the resource
 	convert:     shlex
-	rbac:        A keyword of the lxc driver, which needs the root grant to choose.
+	rbac:        Requires the root grant.
 
 **Example:**
 

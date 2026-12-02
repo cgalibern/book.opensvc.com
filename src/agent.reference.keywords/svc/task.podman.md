@@ -91,6 +91,7 @@
 - provision_requires
 - pull_timeout
 - read_only
+- registry
 - registry_creds
 - retcodes
 - rm
@@ -525,8 +526,8 @@ creates the secrets it reads:
   makes one of its own. An object whose resources have nothing to provision,
   as apps alone, is never provisioned, and its first start fails on the key
   missing: give it a `fs.flag` resource, which the provision provisions.
-* an `http://` or `https://` uri is fetched, as the `node.allowed_urls` and SSRF
-  policies allow, at each provision and start of a node not finding the key.
+* an `http://` or `https://` uri is fetched, as the `node.source_rules` and
+  `node.endpoint_rules` allow, at each provision and start of a node not finding the key.
 * any other uri is the path of a regular file of the node, read as the url is,
   which requires the root grant. `/dev/urandom` is such a path, and refused as
   no regular file: `source random` is the generator.
@@ -2077,7 +2078,7 @@ The task writes only in its volume mounts and its tmpfs, as a container
 declaring the same keyword does.
 
 
-## Keyword `registry_creds`
+## Keyword `registry`
 
 	required:    false
 	scopable:    true
@@ -2085,14 +2086,69 @@ declaring the same keyword does.
 
 **Example:**
 
+	registry=./registry/corp
+
+**Description:**
+
+The registry object the pulls of the image log in to, by its path:
+`./registry/<name>` for one of the namespace of the object, and
+`<namespace>/registry/<name>` for one of another namespace, whose `share`
+names the namespace of the object, or `*`, as the ones the cluster
+administrator offers from the system namespace:
+
+    registry = ./registry/corp
+    registry = system/registry/mirror
+
+The engine logs in to the `server` of the registry with its `username` and
+its `password` key, written for the pull alone, in a file only the engine
+command reads, and removed after it. The server of a registry of a namespace
+is held to the `node.endpoint_rules` for `registry`; the ones of the system
+namespace are root's, and are not.
+
+The store of the engine is the node's, shared by the objects of the engine,
+so the node records which registry a pull of an image was accepted with. An
+image pulled through a registry is used as it is by the resources naming
+that registry, and pulled again by any other, with its own credentials,
+before it starts: the registry decides. An image pulled with the
+credentials of the node, or loaded by hand, is used by every resource.
+
+`registry` replaces `registry_creds`: set one of them.
+
+
+## Keyword `registry_creds`
+
+	required:    false
+	scopable:    true
+	group:       image
+	deprecated:  since v3.0.0-rc73, replaced by registry
+
+**Example:**
+
 	registry_creds=creds-registry-opensvc-com
 
 **Description:**
 
-The name of a secret in the same namespace having a `config.json` key which
-value is used to login to the container image registry.
+The name of a sec of the namespace of the object whose `config.json` key
+holds the credentials the engine logs in to the registry with when it pulls
+the image: a docker `config.json`, as `docker login` writes it, which podman
+reads too.
 
-If not specified, the node-level registry credential store is used.
+    om ns1/sec/registry key add --name config.json --from ~/.docker/config.json
+
+The key is written for the pull alone, in a file only the engine command
+reads, and removed after it. Without `registry_creds`, the engine logs in
+with the credentials of the node, as `docker login` or `podman login` stored
+them.
+
+The store of the engine is the node's, shared by the objects of the engine,
+so the node records which credentials a pull of an image was accepted with.
+An image pulled with the credentials of a sec is used as it is by the
+resources naming that sec, and pulled again by any other, with its own,
+before it starts: the registry decides. An image pulled with the credentials
+of the node, or loaded by hand, is used by every resource. A node copies an
+image to another for a prefetch only when the image is granted there to the
+credentials of the resource, or to every resource, and the grant comes with
+the copy.
 
 
 ## Keyword `retcodes`
