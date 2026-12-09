@@ -1,9 +1,13 @@
 # Keyword changes
 
-What each release of the agent added, removed and changed in its keywords. The reference itself documents v3.0.0-rc80.
+What each release of the agent added, removed and changed in its keywords. The reference itself documents v3.0.0.
 
 The 20 most recent releases are listed. The whole timeline is in `history.json`, beside this page.
 
+
+## v3.0.0
+
+No keyword changed.
 
 ## v3.0.0-rc80
 
@@ -8275,13 +8279,3 @@ If `perm` is also not set,
   - description rewritten
 - `vol/DEFAULT.soft_anti_affinity`
   - description rewritten
-
-## v3.0.0-rc50
-
-
-### Changed
-
-- `svc/disk.disk.disk_id`
-  - recorded: unset -> true
-- `vol/disk.disk.disk_id`
-  - recorded: unset -> true
