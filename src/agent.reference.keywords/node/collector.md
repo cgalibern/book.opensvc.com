@@ -4,6 +4,7 @@
 
 - action_batch
 - action_log_timeout
+- actions
 - comment
 - feeder
 - ping_interval
@@ -54,6 +55,30 @@ The maximum time the collector speaker waits for the log lines of an ended
 instance action, read from the journal of the node the action ran on.
 An end whose log lines can not be read in time is sent without them.
 Minimum value: 1s
+
+
+## Keyword `actions`
+
+	required:    false
+	scopable:    false
+	group:       authentication
+	since:       v3.0.1
+	default:     false
+	convert:     bool
+
+**Description:**
+
+Set to `true` for the node to run the actions the collector queues for
+it, as a service, node or cluster action asked from the collector. They
+run as root.
+
+Not set or `false`, the node does not run them. It still takes them, so
+the collector stops telling it it has actions queued, and sends the
+result of each without running it: a failure, its error saying the node
+refused it. The node logs each action refused as a warning.
+
+Set in the cluster configuration, it applies to every node; set in the
+configuration of a node, to that node alone.
 
 
 ## Keyword `comment`

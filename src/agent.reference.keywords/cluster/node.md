@@ -234,7 +234,7 @@ Minimum value: 10s
 	scopable:    false
 	group:       timeouts
 	deprecated:  since v3.0.0-rc44, replaced by collector.timeout
-	default:     5s
+	default:     10s
 	convert:     duration
 	rbac:        This driver group requires the root grant.
 
@@ -312,11 +312,10 @@ This should only be used for testing.
 
 **Description:**
 
-If `true` and `dbopensvc` is set, the objects action logs are reported to the
-collector.
+If `true`, the actions of the objects are reported to the collector, with
+their log, when the node feeds one. The actions the scheduler starts are not.
 
-Set to `false` to disable log reporting to the collector, even if `dbopensvc`
-is set.
+Set to `false` to disable the reporting of the actions to the collector.
 
 
 ## Keyword `dbopensvc`

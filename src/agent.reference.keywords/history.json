@@ -1268,6 +1268,18 @@
    "since": "v3.0.0-rc45",
    "until": null
   },
+  "cluster/collector.actions": {
+   "changes": {},
+   "properties": {
+    "converter": "bool",
+    "default": "false",
+    "inherit": "leaf2head",
+    "since": "v3.0.1",
+    "textSum": "37d972e365280815"
+   },
+   "since": "v3.0.1",
+   "until": null
+  },
   "cluster/collector.feeder": {
    "changes": {},
    "properties": {
@@ -1786,13 +1798,18 @@
    "until": null
   },
   "cluster/listener.dns_port": {
-   "changes": {},
+   "changes": {
+    "v3.0.1": [
+     "default: 953 -> 335",
+     "description rewritten"
+    ]
+   },
    "properties": {
     "converter": "int",
-    "default": "953",
+    "default": "335",
     "inherit": "leaf2head",
     "scopable": true,
-    "textSum": "746a134a40a5540b"
+    "textSum": "9f3600d5c2cdc405"
    },
    "since": "v3.0.0-rc76",
    "until": null
@@ -2654,11 +2671,14 @@
     ],
     "v3.0.0-rc58": [
      "description rewritten"
+    ],
+    "v3.0.1": [
+     "default: 5s -> 10s"
     ]
    },
    "properties": {
     "converter": "duration",
-    "default": "5s",
+    "default": "10s",
     "deprecated": "v3.0.0-rc44",
     "inherit": "leaf2head",
     "replacedBy": "collector.timeout",
@@ -2694,12 +2714,16 @@
    "until": null
   },
   "cluster/node.dblog": {
-   "changes": {},
+   "changes": {
+    "v3.0.1": [
+     "description rewritten"
+    ]
+   },
    "properties": {
     "converter": "bool",
     "default": "true",
     "inherit": "leaf2head",
-    "textSum": "9db23368a1e59c51"
+    "textSum": "de3d16d10cc01220"
    },
    "since": "v3.0.0-rc36",
    "until": null
@@ -5562,6 +5586,18 @@
    "since": "v3.0.0-rc45",
    "until": null
   },
+  "node/collector.actions": {
+   "changes": {},
+   "properties": {
+    "converter": "bool",
+    "default": "false",
+    "inherit": "leaf2head",
+    "since": "v3.0.1",
+    "textSum": "37d972e365280815"
+   },
+   "since": "v3.0.1",
+   "until": null
+  },
   "node/collector.feeder": {
    "changes": {},
    "properties": {
@@ -6080,13 +6116,18 @@
    "until": null
   },
   "node/listener.dns_port": {
-   "changes": {},
+   "changes": {
+    "v3.0.1": [
+     "default: 953 -> 335",
+     "description rewritten"
+    ]
+   },
    "properties": {
     "converter": "int",
-    "default": "953",
+    "default": "335",
     "inherit": "leaf2head",
     "scopable": true,
-    "textSum": "746a134a40a5540b"
+    "textSum": "9f3600d5c2cdc405"
    },
    "since": "v3.0.0-rc76",
    "until": null
@@ -6957,11 +6998,14 @@
     ],
     "v3.0.0-rc58": [
      "description rewritten"
+    ],
+    "v3.0.1": [
+     "default: 5s -> 10s"
     ]
    },
    "properties": {
     "converter": "duration",
-    "default": "5s",
+    "default": "10s",
     "deprecated": "v3.0.0-rc44",
     "inherit": "leaf2head",
     "replacedBy": "collector.timeout",
@@ -7044,12 +7088,16 @@
    "until": null
   },
   "node/node.dblog": {
-   "changes": {},
+   "changes": {
+    "v3.0.1": [
+     "description rewritten"
+    ]
+   },
    "properties": {
     "converter": "bool",
     "default": "true",
     "inherit": "leaf2head",
-    "textSum": "9db23368a1e59c51"
+    "textSum": "de3d16d10cc01220"
    },
    "since": "v3.0.0-rc36",
    "until": null
@@ -144862,6 +144910,7 @@
   "v3.0.0-rc75",
   "v3.0.0-rc76",
   "v3.0.0-rc80",
-  "v3.0.0"
+  "v3.0.0",
+  "v3.0.1"
  ]
 }
