@@ -35,6 +35,7 @@
 - max_parallel
 - min_avail_mem
 - min_avail_swap
+- oci
 - ready_period
 - rejoin_grace_period
 - repo
@@ -742,6 +743,29 @@ amounts to. `0` disables the check, and a node without swap is never
 overloaded by it.
 
 `min_avail_swap_pct`, which took a percentage alone, is read as this keyword.
+
+
+## Keyword `oci`
+
+	required:    false
+	scopable:    false
+	group:       containers
+	candidates:  podman, docker
+	rbac:        This driver group requires the root grant.
+
+**Description:**
+
+The engine the `oci` container and task resources of the node run with:
+`podman` or `docker`.
+
+If not set, podman if the node has it, else docker, as in v2.
+
+Set in the cluster configuration, it is the engine of all the nodes. A node
+sets its own in its configuration.
+
+The resources of type `oci` are the ones of the engine, and say so as their
+type: `container.podman` or `container.docker`. A node running both engines
+keeps its `oci` resources on docker with `oci = docker`.
 
 
 ## Keyword `ready_period`

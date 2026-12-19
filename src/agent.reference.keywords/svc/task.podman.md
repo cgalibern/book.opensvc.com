@@ -2420,7 +2420,7 @@ If states are omitted, `up,stdby up` is used as the default expected states.
 
 **Description:**
 
-Wait for `<duration>` before declaring the action a failure.
+End the run of the task at `<duration>`, as a failure, as `timeout` does.
 
 Takes precedence over `timeout`.
 
@@ -2689,9 +2689,12 @@ Some tags can influence the driver behaviour:
 
 **Description:**
 
-Wait for `<duration>` before declaring the task `run` action a failure.
+End the run of the task at `<duration>`, as a failure: the command, with the
+processes it started, or the container is stopped.
 
-If no timeout is set, the agent waits indefinitely for the task command to exit.
+If no timeout is set, the agent waits indefinitely for the task command to
+exit. The `run` action of the object has no time limit of its own: each task
+it runs applies its own.
 
 
 ## Keyword `tty`

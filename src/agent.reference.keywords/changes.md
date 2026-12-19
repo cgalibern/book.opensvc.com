@@ -1,9 +1,65 @@
 # Keyword changes
 
-What each release of the agent added, removed and changed in its keywords. The reference itself documents v3.0.1.
+What each release of the agent added, removed and changed in its keywords. The reference itself documents v3.0.2.
 
 The 20 most recent releases are listed. The whole timeline is in `history.json`, beside this page.
 
+
+## v3.0.2
+
+
+### Added
+
+- `cluster/listener.ui`
+- `cluster/node.oci`
+- `cluster/switch.schedule`
+- `node/listener.ui`
+- `node/node.cpu_cores`
+
+### Changed
+
+- `node/node.oci`
+  - description rewritten
+- `svc/DEFAULT.timeout`
+  - description rewritten
+- `svc/task.acme.run_timeout`
+  - description rewritten
+- `svc/task.acme.timeout`
+  - description rewritten
+- `svc/task.docker.run_timeout`
+  - description rewritten
+- `svc/task.docker.timeout`
+  - description rewritten
+- `svc/task.host.run_timeout`
+  - description rewritten
+- `svc/task.host.timeout`
+  - description rewritten
+- `svc/task.oci.run_timeout`
+  - description rewritten
+- `svc/task.oci.timeout`
+  - description rewritten
+- `svc/task.podman.run_timeout`
+  - description rewritten
+- `svc/task.podman.timeout`
+  - description rewritten
+- `vol/DEFAULT.timeout`
+  - description rewritten
+- `vol/task.docker.run_timeout`
+  - description rewritten
+- `vol/task.docker.timeout`
+  - description rewritten
+- `vol/task.host.run_timeout`
+  - description rewritten
+- `vol/task.host.timeout`
+  - description rewritten
+- `vol/task.oci.run_timeout`
+  - description rewritten
+- `vol/task.oci.timeout`
+  - description rewritten
+- `vol/task.podman.run_timeout`
+  - description rewritten
+- `vol/task.podman.timeout`
+  - description rewritten
 
 ## v3.0.1
 
@@ -8229,54 +8285,4 @@ If `perm` is also not set,
 - `vol/fs.zfs.mnt`
   - description rewritten
 - `vol/fs.zfs.zone`
-  - description rewritten
-
-## v3.0.0-rc53
-
-
-### Added
-
-- `svc/sync.btrfs.log`
-- `svc/sync.btrfssnap.log`
-- `svc/sync.rsync.log`
-- `svc/sync.symsnapvx.log`
-- `svc/sync.symsrdfs.log`
-- `svc/sync.zfs.log`
-- `svc/sync.zfssnap.log`
-- `vol/sync.btrfs.log`
-- `vol/sync.btrfssnap.log`
-- `vol/sync.rsync.log`
-- `vol/sync.symsnapvx.log`
-- `vol/sync.symsrdfs.log`
-- `vol/sync.zfs.log`
-- `vol/sync.zfssnap.log`
-
-### Changed
-
-- `svc/task.acme.log`
-  - default: true -> false
-  - description rewritten
-- `svc/task.docker.log`
-  - default: true -> false
-  - description rewritten
-- `svc/task.host.log`
-  - default: true -> false
-  - description rewritten
-- `svc/task.oci.log`
-  - default: true -> false
-  - description rewritten
-- `svc/task.podman.log`
-  - default: true -> false
-  - description rewritten
-- `vol/task.docker.log`
-  - default: true -> false
-  - description rewritten
-- `vol/task.host.log`
-  - default: true -> false
-  - description rewritten
-- `vol/task.oci.log`
-  - default: true -> false
-  - description rewritten
-- `vol/task.podman.log`
-  - default: true -> false
   - description rewritten

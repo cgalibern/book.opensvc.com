@@ -19,6 +19,7 @@
 - method
 - name
 - password
+- schedule
 - type
 - username
 
@@ -135,6 +136,32 @@ namespace, whose `password` key is read. In a switch object, `from . key
 <name>` names a key of the object itself.
 
 Either `password` or `key` must be specified.
+
+
+## Keyword `schedule`
+
+	required:    false
+	scopable:    false
+	group:       scheduling
+	rbac:        This driver group requires the root grant.
+
+**Description:**
+
+The schedule of the push of the switch configuration to the collector, the
+`pushswitch` job.
+
+For a `switch#<name>` section, the job is the node's: each node reading the
+section runs it.
+
+For a switch object, the job is the object's, and one node runs it: the
+first node of its `nodes`, in the order they are written, that is up and
+reaches the collector, and the next one when that node is gone. The `nodes`
+keyword says which nodes reach the switch, and which one pushes it.
+
+`om node schedule list`, or `om system/switch/<name> schedule list` for a
+switch object, shows the job.
+
+See `usr/share/doc/schedule` for the schedule syntax.
 
 
 ## Keyword `type`

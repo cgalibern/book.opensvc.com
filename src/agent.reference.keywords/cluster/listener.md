@@ -20,6 +20,7 @@
 - throttle_expires
 - throttle_rate
 - tls_secs
+- ui
 - ux_owner_group
 - vsock_port
 
@@ -417,6 +418,32 @@ lists here. The ones a ca of another namespace signs are renewed by
 the ca, and so are the acme ones: it obtains the certificate of a listed
 sec through the listener, which serves the http-01 challenge on
 `listener.acme_port`.
+
+
+## Keyword `ui`
+
+	required:    false
+	scopable:    true
+	group:       authentication
+	since:       v3.0.2
+	default:     false
+	convert:     bool
+	rbac:        This driver group requires the root grant.
+
+**Description:**
+
+Serve the webapp on `/ui`, and the api documentation on `/api/docs`, to
+browsers, and redirect `/` to `/ui/`.
+
+False, the default, they answer 404, whether the opensvc-webapp package is
+installed or not: the web admin is kept off the cluster, the packages
+unchanged. Set it to true to serve them, on every node, or on one node with
+`listener.ui@<node> = true`.
+
+The api itself, `/api/openapi` included, is served whatever this keyword
+says.
+
+Takes effect at once, with no daemon restart.
 
 
 ## Keyword `ux_owner_group`

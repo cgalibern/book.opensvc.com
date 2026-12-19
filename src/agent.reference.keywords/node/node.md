@@ -15,6 +15,7 @@
 - collector_timeout
 - comment
 - connect_to
+- cpu_cores
 - cpu_dies
 - cpu_freq
 - cpu_model
@@ -309,6 +310,22 @@ If not set, the collector picks one of the node ip addresses inventoried by
 that same action.
 
 On GCE instances, defaults to the instance ip address.
+
+
+## Keyword `cpu_cores`
+
+	required:    false
+	scopable:    false
+	group:       asset
+	convert:     int
+
+**Example:**
+
+	cpu_cores=2
+
+**Description:**
+
+Override for the corresponding `om node push asset` discovery probe.
 
 
 ## Keyword `cpu_dies`
@@ -936,6 +953,9 @@ The engine the `oci` container and task resources of the node run with:
 `podman` or `docker`.
 
 If not set, podman if the node has it, else docker, as in v2.
+
+Set in the cluster configuration, it is the engine of all the nodes. A node
+sets its own in its configuration.
 
 The resources of type `oci` are the ones of the engine, and say so as their
 type: `container.podman` or `container.docker`. A node running both engines
