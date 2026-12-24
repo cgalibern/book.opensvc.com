@@ -979,6 +979,12 @@ the next tentative.
 Resources with `standby=true` have `restart` forced to a minimum of 2, to
 increase chances of a restart success.
 
+The daemon restarts only the resources with `restart` set. When a resource
+needs another one to start, as a container needs the filesystem it mounts, set
+`restart` on both: down together, they are restarted together, in the start
+order. Set on the container alone, its restarts fail while the filesystem is
+down, and the instance ends `start failed`.
+
 
 ## Keyword `restart_delay`
 
@@ -1230,5 +1236,11 @@ a resource start and before the next resource can be started.
 
 This can be set when apps or containers require the ip or ip name to be
 resolvable to provision or start properly.
+
+The start fails when no cluster nameserver answers within this duration. It
+holds one of the `node.max_parallel` slots meanwhile, so give the service
+running the cluster nameservers a negative `priority`, for it to start
+whatever the number of starts waiting, and set a duration longer than the
+start of this service.
 
 

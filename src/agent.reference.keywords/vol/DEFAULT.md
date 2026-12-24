@@ -4,6 +4,16 @@
 
 - access
 - app
+- blocking_post_provision
+- blocking_post_run
+- blocking_post_start
+- blocking_post_stop
+- blocking_post_unprovision
+- blocking_pre_provision
+- blocking_pre_run
+- blocking_pre_start
+- blocking_pre_stop
+- blocking_pre_unprovision
 - children
 - comment
 - comp_schedule
@@ -38,7 +48,17 @@
 - pg_vmem_limit
 - placement
 - pool
+- post_provision
+- post_run
+- post_start
+- post_stop
+- post_unprovision
 - pre_monitor_action
+- pre_provision
+- pre_run
+- pre_start
+- pre_stop
+- pre_unprovision
 - provision
 - provision_timeout
 - restore_from
@@ -102,6 +122,227 @@ A user-defined code linking to:
 This code thus provides a most useful object grouping and filtering key.
 
 Short and simple codes, like ERP, are easier to work with.
+
+
+## Keyword `blocking_post_provision`
+
+	required:    false
+	scopable:    true
+	group:       action_triggers
+	rbac:        Triggers require the root grant.
+
+**Description:**
+
+A command or script to execute once after the `provision` action of the
+instance, after the last resource is provisioned.
+
+Errors fail the action, which is rolled back as on the error of a resource.
+
+It does not run after an action that failed.
+
+It runs on every node provisioning its instance, leader or not, and whatever
+the resources the provision selects.
+
+The resources do not inherit this trigger: a resource runs the
+`blocking_post_provision` of its own section, around its own action.
+
+
+## Keyword `blocking_post_run`
+
+	required:    false
+	scopable:    true
+	group:       action_triggers
+	rbac:        Triggers require the root grant.
+
+**Description:**
+
+A command or script to execute once after the `run` action of the instance,
+after the last task is run.
+
+Errors fail the action.
+
+It does not run after an action that failed.
+
+It runs on every run, of one task or of several, scheduled or not.
+
+The resources do not inherit this trigger: a resource runs the
+`blocking_post_run` of its own section, around its own action.
+
+
+## Keyword `blocking_post_start`
+
+	required:    false
+	scopable:    true
+	group:       action_triggers
+	rbac:        Triggers require the root grant.
+
+**Description:**
+
+A command or script to execute once after the `start` action of the
+instance, after the last resource is started.
+
+Errors fail the action, which is rolled back as on the error of a resource.
+
+It does not run after an action that failed.
+
+It runs whatever the resources the start selects, as the restart of a
+resource by the daemon. The start a `provision` does runs none.
+
+The resources do not inherit this trigger: a resource runs the
+`blocking_post_start` of its own section, around its own action.
+
+
+## Keyword `blocking_post_stop`
+
+	required:    false
+	scopable:    true
+	group:       action_triggers
+	rbac:        Triggers require the root grant.
+
+**Description:**
+
+A command or script to execute once after the `stop` action of the instance,
+after the last resource is stopped.
+
+Errors fail the action.
+
+It does not run after an action that failed.
+
+It runs on a `shutdown` too, and whatever the resources the stop selects.
+The stops other actions do run none: a rollback, an `unprovision`, the stop
+ending a `provision` off the placement leader.
+
+The resources do not inherit this trigger: a resource runs the
+`blocking_post_stop` of its own section, around its own action.
+
+
+## Keyword `blocking_post_unprovision`
+
+	required:    false
+	scopable:    true
+	group:       action_triggers
+	rbac:        Triggers require the root grant.
+
+**Description:**
+
+A command or script to execute once after the `unprovision` action of the
+instance, after the last resource is unprovisioned.
+
+Errors fail the action.
+
+It does not run after an action that failed.
+
+It runs on every node unprovisioning its instance, leader or not, and
+whatever the resources the unprovision selects.
+
+The resources do not inherit this trigger: a resource runs the
+`blocking_post_unprovision` of its own section, around its own action.
+
+
+## Keyword `blocking_pre_provision`
+
+	required:    false
+	scopable:    true
+	group:       action_triggers
+	rbac:        Triggers require the root grant.
+
+**Description:**
+
+A command or script to execute once before the `provision` action of the
+instance, before the first resource is provisioned.
+
+Errors interrupt the action, before any resource is acted on.
+
+It runs on every node provisioning its instance, leader or not, and whatever
+the resources the provision selects.
+
+The resources do not inherit this trigger: a resource runs the
+`blocking_pre_provision` of its own section, around its own action.
+
+
+## Keyword `blocking_pre_run`
+
+	required:    false
+	scopable:    true
+	group:       action_triggers
+	rbac:        Triggers require the root grant.
+
+**Description:**
+
+A command or script to execute once before the `run` action of the instance,
+before the first task is run.
+
+Errors interrupt the action, before any resource is acted on.
+
+It runs on every run, of one task or of several, scheduled or not.
+
+The resources do not inherit this trigger: a resource runs the
+`blocking_pre_run` of its own section, around its own action.
+
+
+## Keyword `blocking_pre_start`
+
+	required:    false
+	scopable:    true
+	group:       action_triggers
+	rbac:        Triggers require the root grant.
+
+**Description:**
+
+A command or script to execute once before the `start` action of the
+instance, before the first resource is started, and before the checks that
+may abort the start.
+
+Errors interrupt the action, before any resource is acted on.
+
+It runs whatever the resources the start selects, as the restart of a
+resource by the daemon. The start a `provision` does runs none.
+
+The resources do not inherit this trigger: a resource runs the
+`blocking_pre_start` of its own section, around its own action.
+
+
+## Keyword `blocking_pre_stop`
+
+	required:    false
+	scopable:    true
+	group:       action_triggers
+	rbac:        Triggers require the root grant.
+
+**Description:**
+
+A command or script to execute once before the `stop` action of the
+instance, before the first resource is stopped.
+
+Errors interrupt the action, before any resource is acted on.
+
+It runs on a `shutdown` too, and whatever the resources the stop selects.
+The stops other actions do run none: a rollback, an `unprovision`, the stop
+ending a `provision` off the placement leader.
+
+The resources do not inherit this trigger: a resource runs the
+`blocking_pre_stop` of its own section, around its own action.
+
+
+## Keyword `blocking_pre_unprovision`
+
+	required:    false
+	scopable:    true
+	group:       action_triggers
+	rbac:        Triggers require the root grant.
+
+**Description:**
+
+A command or script to execute once before the `unprovision` action of the
+instance, before the first resource is unprovisioned.
+
+Errors interrupt the action, before any resource is acted on.
+
+It runs on every node unprovisioning its instance, leader or not, and
+whatever the resources the unprovision selects.
+
+The resources do not inherit this trigger: a resource runs the
+`blocking_pre_unprovision` of its own section, around its own action.
 
 
 ## Keyword `children`
@@ -484,6 +725,10 @@ Other monitor_actions values:
   - `freezestop`: freeze and subsequently stop the monitored instance.
   - `switch`: try monitored instance stop to allow any other cluster nodes to
      takeover the instance.
+
+An instance left partly up by failed restarts is not failed over on its own. Set
+`monitor=true` on the resources the service can not run without, and
+`monitor_action=switch`, for another node to take the service over.
 
 
 ## Keyword `monitor_schedule`
@@ -921,6 +1166,121 @@ Set a service instances placement policy:
 The name of the pool this volume was allocated from.
 
 
+## Keyword `post_provision`
+
+	required:    false
+	scopable:    true
+	group:       action_triggers
+	rbac:        Triggers require the root grant.
+
+**Description:**
+
+A command or script to execute once after the `provision` action of the
+instance, after the last resource is provisioned.
+
+Errors do not interrupt the action.
+
+It does not run after an action that failed.
+
+It runs on every node provisioning its instance, leader or not, and whatever
+the resources the provision selects.
+
+The resources do not inherit this trigger: a resource runs the
+`post_provision` of its own section, around its own action.
+
+
+## Keyword `post_run`
+
+	required:    false
+	scopable:    true
+	group:       action_triggers
+	rbac:        Triggers require the root grant.
+
+**Description:**
+
+A command or script to execute once after the `run` action of the instance,
+after the last task is run.
+
+Errors do not interrupt the action.
+
+It does not run after an action that failed.
+
+It runs on every run, of one task or of several, scheduled or not.
+
+The resources do not inherit this trigger: a resource runs the `post_run` of
+its own section, around its own action.
+
+
+## Keyword `post_start`
+
+	required:    false
+	scopable:    true
+	group:       action_triggers
+	rbac:        Triggers require the root grant.
+
+**Description:**
+
+A command or script to execute once after the `start` action of the
+instance, after the last resource is started.
+
+Errors do not interrupt the action.
+
+It does not run after an action that failed.
+
+It runs whatever the resources the start selects, as the restart of a
+resource by the daemon. The start a `provision` does runs none.
+
+The resources do not inherit this trigger: a resource runs the `post_start`
+of its own section, around its own action.
+
+
+## Keyword `post_stop`
+
+	required:    false
+	scopable:    true
+	group:       action_triggers
+	rbac:        Triggers require the root grant.
+
+**Description:**
+
+A command or script to execute once after the `stop` action of the instance,
+after the last resource is stopped.
+
+Errors do not interrupt the action.
+
+It does not run after an action that failed.
+
+It runs on a `shutdown` too, and whatever the resources the stop selects.
+The stops other actions do run none: a rollback, an `unprovision`, the stop
+ending a `provision` off the placement leader.
+
+The resources do not inherit this trigger: a resource runs the `post_stop`
+of its own section, around its own action.
+
+
+## Keyword `post_unprovision`
+
+	required:    false
+	scopable:    true
+	group:       action_triggers
+	rbac:        Triggers require the root grant.
+
+**Description:**
+
+A command or script to execute once after the `unprovision` action of the
+instance, after the last resource is unprovisioned.
+
+Errors do not interrupt the action.
+
+It does not run after an action that failed.
+
+It runs on every node unprovisioning its instance, leader or not, and
+whatever the resources the unprovision selects.
+
+The resources do not inherit this trigger: a resource runs the
+`post_unprovision` of its own section, around its own action.
+
+
 ## Keyword `pre_monitor_action`
 
 	required:    false
@@ -940,6 +1300,112 @@ For example, if `monitor_action = freezestop`, a `pre_monitor_action` script
 may decide to crash the server if it detects a situation were `freezestop` can
 not succeed (for example, a fs can not be umounted due to an unresponsive
 storage array).
+
+
+## Keyword `pre_provision`
+
+	required:    false
+	scopable:    true
+	group:       action_triggers
+	rbac:        Triggers require the root grant.
+
+**Description:**
+
+A command or script to execute once before the `provision` action of the
+instance, before the first resource is provisioned.
+
+Errors do not interrupt the action.
+
+It runs on every node provisioning its instance, leader or not, and whatever
+the resources the provision selects.
+
+The resources do not inherit this trigger: a resource runs the
+`pre_provision` of its own section, around its own action.
+
+
+## Keyword `pre_run`
+
+	required:    false
+	scopable:    true
+	group:       action_triggers
+	rbac:        Triggers require the root grant.
+
+**Description:**
+
+A command or script to execute once before the `run` action of the instance,
+before the first task is run.
+
+Errors do not interrupt the action.
+
+It runs on every run, of one task or of several, scheduled or not.
+
+The resources do not inherit this trigger: a resource runs the `pre_run` of
+its own section, around its own action.
+
+
+## Keyword `pre_start`
+
+	required:    false
+	scopable:    true
+	group:       action_triggers
+	rbac:        Triggers require the root grant.
+
+**Description:**
+
+A command or script to execute once before the `start` action of the
+instance, before the first resource is started, and before the checks that
+may abort the start.
+
+Errors do not interrupt the action.
+
+It runs whatever the resources the start selects, as the restart of a
+resource by the daemon. The start a `provision` does runs none.
+
+The resources do not inherit this trigger: a resource runs the `pre_start`
+of its own section, around its own action.
+
+
+## Keyword `pre_stop`
+
+	required:    false
+	scopable:    true
+	group:       action_triggers
+	rbac:        Triggers require the root grant.
+
+**Description:**
+
+A command or script to execute once before the `stop` action of the
+instance, before the first resource is stopped.
+
+Errors do not interrupt the action.
+
+It runs on a `shutdown` too, and whatever the resources the stop selects.
+The stops other actions do run none: a rollback, an `unprovision`, the stop
+ending a `provision` off the placement leader.
+
+The resources do not inherit this trigger: a resource runs the `pre_stop` of
+its own section, around its own action.
+
+
+## Keyword `pre_unprovision`
+
+	required:    false
+	scopable:    true
+	group:       action_triggers
+	rbac:        Triggers require the root grant.
+
+**Description:**
+
+A command or script to execute once before the `unprovision` action of the
+instance, before the first resource is unprovisioned.
+
+Errors do not interrupt the action.
+
+It runs on every node unprovisioning its instance, leader or not, and
+whatever the resources the unprovision selects.
+
+The resources do not inherit this trigger: a resource runs the
+`pre_unprovision` of its own section, around its own action.
 
 
 ## Keyword `provision`
